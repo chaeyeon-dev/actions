@@ -5,10 +5,23 @@ on: push
 
 # 뭘 실행할거야? -> 직어 부여
 jobs:
-    push-job:
-        #컴퓨터 어떤 환경에서 실행할거야?
+    test:
         runs-on: ubuntu-latest
-        # 일의 순서
         steps:
-            - name: 첫 번째 작업
-              run : echo "첫 번째 작업입니다."
+            - name: Github Repository 불러오기
+              uses: actions/checkout@v5
+
+            - name: Node.js 설치하기
+              uses: actions/setup-node@v6
+              # 옵션 : 노드 24버전 설치하기
+              with:
+                node-version: "24"
+
+            - name: 의존성 설치하기
+            # npm install => package-lock.json 을 새로 만듦
+            # npm ci => package-lock.json 을 바탕으로 설치
+            # lock.json 이 뭔가 ? : 정확한 패키지 정보
+              run: npm ci
+
+            - name: 테스트 실행
+              run: npm run test
